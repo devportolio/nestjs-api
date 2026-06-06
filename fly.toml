@@ -1,0 +1,53 @@
+# fly.toml file generated for gridhub-local on 2022-10-05T06:01:36+02:00
+
+app = "gridhub-local"
+kill_signal = "SIGINT"
+kill_timeout = 5
+processes = []
+
+[build]
+  builder = "heroku/buildpacks:20"
+
+[env]
+  COGNITO_CLIENT_ID = "52i59c6pjggqucjks5lvsjb7o2"
+  COGNITO_REGION = "eu-central-1"
+  COGNITO_USER_POOL_ID = "eu-central-1_frJlsyxoQ"
+  DATABASE_DATABASE = "gridhub_dev"
+  DATABASE_HOST = "gridhub-dev-db.internal"
+  DATABASE_PASSWORD = "78ae2b756b0dee838641338026a90f25c4336f5c75df4f21"
+  DATABASE_PORT = "5432"
+  DATABASE_USER = "postgres"
+  NODE_ENV = "production"
+  PORT = "8080"
+  SWAGGER_USER = "test"
+  SWAGGER_PASSWORD = "test"
+
+[experimental]
+  allowed_public_ports = []
+  auto_rollback = true
+
+[[services]]
+  http_checks = []
+  internal_port = 8080
+  processes = ["app"]
+  protocol = "tcp"
+  script_checks = []
+  [services.concurrency]
+    hard_limit = 25
+    soft_limit = 20
+    type = "connections"
+
+  [[services.ports]]
+    force_https = true
+    handlers = ["http"]
+    port = 80
+
+  [[services.ports]]
+    handlers = ["tls", "http"]
+    port = 443
+
+  [[services.tcp_checks]]
+    grace_period = "1s"
+    interval = "15s"
+    restart_limit = 0
+    timeout = "2s"

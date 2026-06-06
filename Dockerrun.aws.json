@@ -1,0 +1,11 @@
+{
+  "Image": {
+    "Name": "gridhub-staging"
+  },
+  "Ports": [
+    {
+      "ContainerPort": 4000,
+      "HostPort": 8080
+    }
+  ]
+}
